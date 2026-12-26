@@ -13,3 +13,6 @@ spring:
       ddl-auto: validate
 jwt:
   secretKey: ${JWT_SECRET_KEY}
+
+deploy:
+  env: development
