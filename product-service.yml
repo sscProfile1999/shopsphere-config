@@ -2,3 +2,12 @@ server:
   port: 9020
   servlet:
     context-path: /products
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5433/shopsphere_products
+    username: ${PRODUCT_DB_USERNAME}
+    password: ${PRODUCT_DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
