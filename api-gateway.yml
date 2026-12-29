@@ -22,6 +22,24 @@ spring:
                 - name: Authentication
                   args:
                     enabled: true
+            - id: product-service-public
+              uri: lb://product-service
+              predicates:
+                - Path=/api/v1/products/**
+                - Method=GET
+              filters:
+                - StripPrefix=2
+                - RemoveRequestHeader=X-User-Id
+                - RemoveRequestHeader=X-User-Role
+            - id: product-service
+              uri: lb://product-service
+              predicates:
+                - Path=/api/v1/products/**
+              filters:
+                - StripPrefix=2
+                - name: Authentication
+                  args:
+                    enabled: true
 
 jwt:
   secretKey: ${JWT_SECRET_KEY}
